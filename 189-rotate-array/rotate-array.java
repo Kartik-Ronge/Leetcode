@@ -6,8 +6,8 @@ class Solution {
         reverse(nums, 0, k - 1);
         reverse(nums,k, n-1);
     }
-    private void reverse(int[] nums, int low,int high){
-        while (low <= high){
+    static void reverse(int[] nums, int low,int high){
+        while (low < high){
             int temp = nums[low];
             nums[low] = nums[high];
             nums[high] = temp;
