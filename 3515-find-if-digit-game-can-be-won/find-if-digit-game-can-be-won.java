@@ -1,14 +1,13 @@
 class Solution {
     public boolean canAliceWin(int[] nums) {
-        int singleSum = 0;
-        int doubleSum = 0;
+        int diff = 0;
         for (int num : nums){
             if (num < 10){
-                singleSum += num; 
+                diff += num; 
             }else {
-                doubleSum += num;
+                diff -= num;
             }
         }
-        return singleSum != doubleSum;
+        return diff != 0;
     }
 }
