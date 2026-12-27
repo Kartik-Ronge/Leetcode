@@ -1,15 +1,19 @@
 class Solution {
     public int sumOfUnique(int[] nums) {
-        HashMap<Integer,Integer> map = new HashMap<>();
-        for (int num : nums){
-            map.put(num,map.getOrDefault(num,0) + 1);
+        int[] freq = new int[101];
+
+        for (int num : nums) {
+            freq[num]++;
         }
+
         int sum = 0;
-        for (int n : map.keySet()){
-            if (map.get(n) == 1){
-                sum = sum + n;
+
+        for (int num : nums) {
+            if (freq[num] == 1) {
+                sum += num;
             }
         }
+
         return sum;
     }
 }
